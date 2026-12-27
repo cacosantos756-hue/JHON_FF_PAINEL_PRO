@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JHON FF PAINEL PRO</title>
+<style>
+body{background:#101010;color:white;font-family:Arial;text-align:center;padding:18px}
+h1{color:#ff3030}
+.card{background:#202020;padding:18px;margin:15px 0;border-radius:12px}
+button{background:#e32626;color:white;border:0;padding:13px;border-radius:8px;margin:6px;font-weight:bold}
+input,select{padding:10px;margin:8px;border-radius:7px;max-width:90%}
+</style>
+</head>
+<body>
+<h1>JHON FF PAINEL PRO</h1>
+<p>Painel de configurações e dicas para Free Fire</p>
+
+<div class="card">
+<h3>Configuração de sensibilidade</h3>
+<label>Geral</label><br>
+<input id="geral" type="number" min="0" max="200" value="100"><br>
+<label>Ponto vermelho</label><br>
+<input id="red" type="number" min="0" max="200" value="95"><br>
+<label>Mira 2x</label><br>
+<input id="mira2" type="number" min="0" max="200" value="90"><br>
+<label>Botão de tiro</label><br>
+<input id="tiro" type="number" min="1" max="100" value="45">
+</div>
+
+<div class="card">
+<h3>Estilo de jogo</h3>
+<select id="estilo">
+<option>Equilibrado</option>
+<option>Capa rápido</option>
+<option>Precisão</option>
+<option>Controle de mira</option>
+</select>
+</div>
+
+<div class="card">
+<h3>Módulos auxiliares</h3>
+<p>iBoot – treino de controle da mira</p>
+<p>iFove – treino de puxada gradual</p>
+<p>iLock – dicas para manter a mira estável</p>
+<p><small>São recursos de orientação, não travam a mira nem alteram o jogo.</small></p>
+</div>
+
+<button onclick="salvar()">SALVAR CONFIGURAÇÕES</button>
+<button onclick="resetar()">RESTAURAR PADRÃO</button>
+<button onclick="abrir()">ABRIR FREE FIRE</button>
+
+<p id="msg"></p>
+<script>
+function salvar(){
+let dados={
+geral:geral.value,red:red.value,
+mira2:mira2.value,tiro:tiro.value,
+estilo:estilo.value
+};
+localStorage.setItem("jhonff",JSON.stringify(dados));
+msg.innerText="Configurações salvas!";
+}
+function resetar(){
+geral.value=100;red.value=95;mira2.value=90;
+tiro.value=45;estilo.value="Equilibrado";
+localStorage.removeItem("jhonff");
+msg.innerText="Padrões restaurados!";
+}
+function abrir(){
+location.href="intent://#Intent;package=com.dts.freefireth;end";
+}
+</script>
+</body>
+</html>
