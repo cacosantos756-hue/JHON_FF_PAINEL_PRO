@@ -127,6 +127,11 @@ localStorage.removeItem("jhonff");
 document.getElementById("msg").innerText =
 "Configurações padrão restauradas!";
 
+function resetar() {
+    document.getElementById("msg").innerText =
+    "TESTE: O BOTÃO RESTAURAR ESTÁ FUNCIONANDO!";
+
+    aplicar(padrao);
 }
 
 function carregar() {
