@@ -2,38 +2,75 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JHON FF PAINEL PRO</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
-background:#101010;
-color:white;
-font-family:Arial;
-text-align:center;
-padding:18px;
+    background: #101010;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 18px;
+    margin: 0;
 }
-h1 {color:#ff3030}
+
+h1 {
+    color: #ff3030;
+}
+
 .card {
-background:#202020;
-padding:18px;
-margin:15px 0;
-border-radius:12px;
+    background: #202020;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 12px;
 }
+
+label {
+    display: inline-block;
+    margin-top: 8px;
+}
+
 button {
-background:#e32626;
-color:white;
-border:0;
-padding:13px;
-border-radius:8px;
-margin:6px;
-font-weight:bold;
+    background: #e32626;
+    color: white;
+    border: 0;
+    padding: 13px;
+    border-radius: 8px;
+    margin: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 90%;
+    max-width: 300px;
 }
-input,select {
-padding:10px;
-margin:8px;
-border-radius:7px;
-max-width:90%;
+
+button:active {
+    background: #a71919;
+}
+
+input, select {
+    padding: 10px;
+    margin: 8px;
+    border-radius: 7px;
+    width: 85%;
+    max-width: 250px;
+    text-align: center;
+}
+
+#msg {
+    margin-top: 18px;
+    font-weight: bold;
+    min-height: 24px;
+    color: #39e875;
+    overflow-wrap: anywhere;
+}
+
+small {
+    color: #bbbbbb;
 }
 </style>
 </head>
@@ -44,6 +81,7 @@ max-width:90%;
 <p>Painel de configurações e dicas para Free Fire</p>
 
 <div class="card">
+
 <h3>Configuração de sensibilidade</h3>
 
 <label>Geral</label><br>
@@ -57,117 +95,270 @@ max-width:90%;
 
 <label>Botão de tiro</label><br>
 <input id="tiro" type="number" min="1" max="100" value="45">
+
 </div>
 
 <div class="card">
+
 <h3>Estilo de jogo</h3>
+
 <select id="estilo">
-<option>Equilibrado</option>
-<option>Capa rápido</option>
-<option>Precisão</option>
-<option>Controle de mira</option>
+<option value="Equilibrado">Equilibrado</option>
+<option value="Capa rápido">Capa rápido</option>
+<option value="Precisão">Precisão</option>
+<option value="Controle de mira">Controle de mira</option>
 </select>
+
 </div>
 
 <div class="card">
+
 <h3>Módulos auxiliares</h3>
+
 <p>iBoot – treino de controle da mira</p>
 <p>iFove – treino de puxada gradual</p>
 <p>iLock – dicas para manter a mira estável</p>
+
 <small>Recursos de orientação e treinamento.</small>
+
 </div>
 
-<button onclick="salvar()">SALVAR CONFIGURAÇÕES</button>
-<button onclick="resetar()">RESTAURAR PADRÃO</button>
-<button onclick="abrir()">ABRIR FREE FIRE</button>
+<button type="button" id="btnSalvar">
+SALVAR CONFIGURAÇÕES
+</button>
 
-<p id="msg"></p>
+<button type="button" id="btnResetar">
+RESTAURAR PADRÃO
+</button>
+
+<button type="button" id="btnAbrir">
+ABRIR FREE FIRE
+</button>
+
+<p id="msg" role="status" aria-live="polite"></p>
 
 <script>
 
+"use strict";
+
+// CONFIGURAÇÕES PADRÃO
+
 const padrao = {
-geral:100,
-red:95,
-mira2:90,
-tiro:45,
-estilo:"Equilibrado"
+    geral: 100,
+    red: 95,
+    mira2: 90,
+    tiro: 45,
+    estilo: "Equilibrado"
 };
 
-function aplicar(dados) {
-document.getElementById("geral").value = dados.geral;
-document.getElementById("red").value = dados.red;
-document.getElementById("mira2").value = dados.mira2;
-document.getElementById("tiro").value = dados.tiro;
-document.getElementById("estilo").value = dados.estilo;
+const STORAGE_KEY = "jhonff";
+
+// ELEMENTOS DO PAINEL
+
+const campos = {
+    geral: document.getElementById("geral"),
+    red: document.getElementById("red"),
+    mira2: document.getElementById("mira2"),
+    tiro: document.getElementById("tiro"),
+    estilo: document.getElementById("estilo")
+};
+
+const mensagem = document.getElementById("msg");
+
+// MOSTRAR MENSAGEM
+
+function mostrarMensagem(texto, sucesso = true) {
+    mensagem.textContent = texto;
+    mensagem.style.color = sucesso ? "#39e875" : "#ff5555";
 }
+
+// VALIDAR E APLICAR CONFIGURAÇÕES
+
+function aplicar(dados) {
+
+    campos.geral.value = dados.geral;
+    campos.red.value = dados.red;
+    campos.mira2.value = dados.mira2;
+    campos.tiro.value = dados.tiro;
+    campos.estilo.value = dados.estilo;
+
+}
+
+// LER CONFIGURAÇÕES DA TELA
+
+function obterConfiguracoes() {
+
+    const dados = {
+        geral: Number(campos.geral.value),
+        red: Number(campos.red.value),
+        mira2: Number(campos.mira2.value),
+        tiro: Number(campos.tiro.value),
+        estilo: campos.estilo.value
+    };
+
+    const limites = {
+        geral: [0, 200],
+        red: [0, 200],
+        mira2: [0, 200],
+        tiro: [1, 100]
+    };
+
+    for (const campo of ["geral", "red", "mira2", "tiro"]) {
+
+        const valor = dados[campo];
+
+        if (
+            !Number.isInteger(valor) ||
+            valor < limites[campo][0] ||
+            valor > limites[campo][1]
+        ) {
+            throw new Error("Verifique o valor de " + campo + ".");
+        }
+    }
+
+    return dados;
+}
+
+// SALVAR CONFIGURAÇÕES
 
 function salvar() {
 
-let dados = {
-geral:document.getElementById("geral").value,
-red:document.getElementById("red").value,
-mira2:document.getElementById("mira2").value,
-tiro:document.getElementById("tiro").value,
-estilo:document.getElementById("estilo").value
-};
+    try {
 
-localStorage.setItem("jhonff",JSON.stringify(dados));
+        const dados = obterConfiguracoes();
 
-document.getElementById("msg").innerText =
-"Configurações salvas com sucesso!";
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(dados)
+        );
+
+        mostrarMensagem("Configurações salvas com sucesso!");
+
+    } catch (erro) {
+
+        mostrarMensagem(
+            "Erro ao salvar: " + erro.message,
+            false
+        );
+
+    }
 
 }
 
-function resetar() {
-
-aplicar(padrao);
-
-localStorage.removeItem("jhonff");
-
-document.getElementById("msg").innerText =
-"Configurações padrão restauradas!";
+// RESTAURAR CONFIGURAÇÕES
 
 function resetar() {
-    document.getElementById("msg").innerText =
-    "TESTE: O BOTÃO RESTAURAR ESTÁ FUNCIONANDO!";
 
-    aplicar(padrao);
+    try {
+
+        aplicar(padrao);
+
+        localStorage.removeItem(STORAGE_KEY);
+
+        mostrarMensagem("Configurações padrão restauradas!");
+
+    } catch (erro) {
+
+        mostrarMensagem(
+            "Erro ao restaurar: " + erro.message,
+            false
+        );
+
+    }
+
 }
+
+// CARREGAR CONFIGURAÇÕES SALVAS
 
 function carregar() {
 
-let dados = localStorage.getItem("jhonff");
+    try {
 
-if (dados) {
-try {
-aplicar({...padrao,...JSON.parse(dados)});
-} catch(e) {
-aplicar(padrao);
-}
-} else {
-aplicar(padrao);
-}
+        const dadosSalvos = localStorage.getItem(STORAGE_KEY);
+
+        if (dadosSalvos) {
+
+            const dados = JSON.parse(dadosSalvos);
+
+            aplicar({
+                ...padrao,
+                ...dados
+            });
+
+            mostrarMensagem("Configurações carregadas!");
+
+        } else {
+
+            aplicar(padrao);
+
+            mostrarMensagem("Painel iniciado com sucesso!");
+
+        }
+
+    } catch (erro) {
+
+        aplicar(padrao);
+
+        mostrarMensagem(
+            "Não foi possível carregar as configurações.",
+            false
+        );
+
+    }
 
 }
+
+// ABRIR FREE FIRE
 
 function abrir() {
 
-if (typeof Android !== "undefined" &&
-typeof Android.abrirFreeFire === "function") {
+    try {
 
-Android.abrirFreeFire();
+        if (
+            typeof window.Android !== "undefined" &&
+            typeof window.Android.abrirFreeFire === "function"
+        ) {
 
-} else {
+            window.Android.abrirFreeFire();
 
-document.getElementById("msg").innerText =
-"Comunicação com Android indisponível.";
+            mostrarMensagem("Solicitação para abrir o Free Fire enviada!");
+
+        } else {
+
+            mostrarMensagem(
+                "Comunicação com Android indisponível.",
+                false
+            );
+
+        }
+
+    } catch (erro) {
+
+        mostrarMensagem(
+            "Erro ao abrir o Free Fire: " + erro.message,
+            false
+        );
+
+    }
 
 }
 
-}
+// CONECTAR OS BOTÕES ÀS FUNÇÕES
+
+document.getElementById("btnSalvar")
+    .addEventListener("click", salvar);
+
+document.getElementById("btnResetar")
+    .addEventListener("click", resetar);
+
+document.getElementById("btnAbrir")
+    .addEventListener("click", abrir);
+
+// INICIAR PAINEL
 
 carregar();
 
 </script>
+
 </body>
 </html>
