@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,33 +7,30 @@
 <title>JHON FF PAINEL PRO</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     background: #101010;
     color: white;
     font-family: Arial, sans-serif;
     text-align: center;
-    padding: 18px;
+    padding: 16px;
     margin: 0;
 }
 
-h1 {
-    color: #ff3030;
-}
+h1 { color: #ff3030; font-size: 26px; }
+h2, h3 { color: #ff4545; }
 
 .card {
     background: #202020;
     padding: 18px;
     margin: 15px 0;
     border-radius: 12px;
+    border: 1px solid #333;
 }
 
-label {
-    display: inline-block;
-    margin-top: 8px;
+button, select, input {
+    font-family: Arial, sans-serif;
 }
 
 button {
@@ -48,29 +46,95 @@ button {
     max-width: 300px;
 }
 
-button:active {
-    background: #a71919;
-}
+button:active { background: #a71919; }
 
 input, select {
-    padding: 10px;
+    padding: 11px;
     margin: 8px;
     border-radius: 7px;
     width: 85%;
     max-width: 250px;
     text-align: center;
+    background: #eee;
+    color: #111;
+    border: 0;
 }
 
-#msg {
-    margin-top: 18px;
-    font-weight: bold;
-    min-height: 24px;
+label {
+    display: inline-block;
+    margin-top: 8px;
+}
+
+small { color: #bbb; }
+
+.status {
     color: #39e875;
+    min-height: 25px;
     overflow-wrap: anywhere;
+    font-weight: bold;
 }
 
-small {
-    color: #bbbbbb;
+.module {
+    background: #292929;
+    padding: 14px;
+    border-radius: 10px;
+    margin: 12px 0;
+}
+
+.profile-info {
+    color: #ccc;
+    font-size: 13px;
+}
+
+#arena {
+    display: none;
+    background: #171717;
+    border: 2px solid #e32626;
+    border-radius: 12px;
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 15px;
+    touch-action: none;
+}
+
+#target {
+    position: absolute;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #e32626;
+    border: 4px solid white;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: white;
+    font-weight: bold;
+    user-select: none;
+    touch-action: none;
+}
+
+#instructions {
+    color: #fff;
+    min-height: 40px;
+    padding: 10px;
+}
+
+#score {
+    color: #39e875;
+    font-weight: bold;
+    margin: 10px;
+}
+
+.active {
+    border: 1px solid #ff3030;
+}
+
+footer {
+    color: #888;
+    font-size: 12px;
+    margin: 25px 0;
 }
 </style>
 </head>
@@ -78,10 +142,9 @@ small {
 <body>
 
 <h1>JHON FF PAINEL PRO</h1>
-<p>Painel de configurações e dicas para Free Fire</p>
+<p>Painel de configurações e treinamento</p>
 
 <div class="card">
-
 <h3>Configuração de sensibilidade</h3>
 
 <label>Geral</label><br>
@@ -94,12 +157,12 @@ small {
 <input id="mira2" type="number" min="0" max="200" value="90"><br>
 
 <label>Botão de tiro</label><br>
-<input id="tiro" type="number" min="1" max="100" value="45">
+<input id="tiro" type="number" min="1" max="100" value="45"><br>
 
+<small>Os valores são sugestões para aplicação manual no jogo.</small>
 </div>
 
 <div class="card">
-
 <h3>Estilo de jogo</h3>
 
 <select id="estilo">
@@ -109,19 +172,64 @@ small {
 <option value="Controle de mira">Controle de mira</option>
 </select>
 
+<p class="profile-info" id="profileInfo">
+Perfil equilibrado selecionado.
+</p>
+
+<button type="button" id="btnAplicar">
+APLICAR PERFIL NO PAINEL
+</button>
 </div>
 
 <div class="card">
-
 <h3>Módulos auxiliares</h3>
 
-<p>iBoot – treino de controle da mira</p>
-<p>iFove – treino de puxada gradual</p>
-<p>iLock – dicas para manter a mira estável</p>
-
-<small>Recursos de orientação e treinamento.</small>
-
+<div class="module">
+<h3>iBoot</h3>
+<p>Treinamento de controle da mira.</p>
+<small>Toque nos alvos que aparecem na área de treino.</small><br>
+<button type="button" id="boot">
+INICIAR IBOOT
+</button>
 </div>
+
+<div class="module">
+<h3>iFov</h3>
+<p>Treinamento de puxada gradual.</p>
+<small>Arraste o alvo de baixo para cima.</small><br>
+<button type="button" id="fov">
+INICIAR IFOV
+</button>
+</div>
+
+<div class="module">
+<h3>iLock</h3>
+<p>Treinamento de estabilidade da mira.</p>
+<small>Segure o alvo sem movimentar muito o dedo.</small><br>
+<button type="button" id="lock">
+INICIAR ILOCK
+</button>
+</div>
+
+<div id="arena">
+<div id="target">+</div>
+</div>
+
+<p id="instructions"></p>
+<p id="score"></p>
+
+<button type="button" id="btnParar" style="display:none">
+ENCERRAR TREINO
+</button>
+
+<small>
+Treinamentos simulados dentro do painel.
+Não controlam a mira nem alteram o Free Fire.
+</small>
+</div>
+
+<div class="card">
+<h3>Gerenciamento</h3>
 
 <button type="button" id="btnSalvar">
 SALVAR CONFIGURAÇÕES
@@ -134,14 +242,17 @@ RESTAURAR PADRÃO
 <button type="button" id="btnAbrir">
 ABRIR FREE FIRE
 </button>
+</div>
 
-<p id="msg" role="status" aria-live="polite"></p>
+<p id="msg" class="status" role="status" aria-live="polite"></p>
+
+<footer>
+JHON FF PAINEL PRO<br>
+Ferramentas de configuração e treinamento
+</footer>
 
 <script>
-
 "use strict";
-
-// CONFIGURAÇÕES PADRÃO
 
 const padrao = {
     geral: 100,
@@ -151,9 +262,36 @@ const padrao = {
     estilo: "Equilibrado"
 };
 
-const STORAGE_KEY = "jhonff";
-
-// ELEMENTOS DO PAINEL
+const perfis = {
+    "Equilibrado": {
+        geral: 100,
+        red: 95,
+        mira2: 90,
+        tiro: 45,
+        descricao: "Perfil intermediário entre controle e velocidade."
+    },
+    "Capa rápido": {
+        geral: 110,
+        red: 100,
+        mira2: 95,
+        tiro: 48,
+        descricao: "Perfil experimental com maior velocidade de arrasto."
+    },
+    "Precisão": {
+        geral: 95,
+        red: 90,
+        mira2: 85,
+        tiro: 42,
+        descricao: "Perfil experimental voltado ao controle."
+    },
+    "Controle de mira": {
+        geral: 90,
+        red: 85,
+        mira2: 80,
+        tiro: 40,
+        descricao: "Perfil experimental com ajustes mais moderados."
+    }
+};
 
 const campos = {
     geral: document.getElementById("geral"),
@@ -164,30 +302,30 @@ const campos = {
 };
 
 const mensagem = document.getElementById("msg");
-
-// MOSTRAR MENSAGEM
+const profileInfo = document.getElementById("profileInfo");
 
 function mostrarMensagem(texto, sucesso = true) {
     mensagem.textContent = texto;
     mensagem.style.color = sucesso ? "#39e875" : "#ff5555";
 }
 
-// VALIDAR E APLICAR CONFIGURAÇÕES
-
 function aplicar(dados) {
-
     campos.geral.value = dados.geral;
     campos.red.value = dados.red;
     campos.mira2.value = dados.mira2;
     campos.tiro.value = dados.tiro;
     campos.estilo.value = dados.estilo;
-
+    atualizarDescricao();
 }
 
-// LER CONFIGURAÇÕES DA TELA
+function atualizarDescricao() {
+    const perfil = perfis[campos.estilo.value];
+    if (perfil) {
+        profileInfo.textContent = perfil.descricao;
+    }
+}
 
 function obterConfiguracoes() {
-
     const dados = {
         geral: Number(campos.geral.value),
         red: Number(campos.red.value),
@@ -203,147 +341,349 @@ function obterConfiguracoes() {
         tiro: [1, 100]
     };
 
-    for (const campo of ["geral", "red", "mira2", "tiro"]) {
-
+    for (const campo of Object.keys(limites)) {
         const valor = dados[campo];
+        const [min, max] = limites[campo];
 
-        if (
-            !Number.isInteger(valor) ||
-            valor < limites[campo][0] ||
-            valor > limites[campo][1]
-        ) {
-            throw new Error("Verifique o valor de " + campo + ".");
+        if (!Number.isInteger(valor) || valor < min || valor > max) {
+            throw new Error("Valor inválido em " + campo);
         }
+    }
+
+    if (!perfis[dados.estilo]) {
+        throw new Error("Estilo de jogo inválido.");
     }
 
     return dados;
 }
 
-// SALVAR CONFIGURAÇÕES
+// PERFIS
+
+function aplicarPerfil() {
+    const perfil = perfis[campos.estilo.value];
+
+    if (!perfil) return;
+
+    campos.geral.value = perfil.geral;
+    campos.red.value = perfil.red;
+    campos.mira2.value = perfil.mira2;
+    campos.tiro.value = perfil.tiro;
+
+    atualizarDescricao();
+
+    mostrarMensagem(
+        "Perfil " + campos.estilo.value +
+        " aplicado aos campos do painel. Aplique os valores manualmente no jogo."
+    );
+}
+
+campos.estilo.addEventListener("change", atualizarDescricao);
+
+document.getElementById("btnAplicar")
+    .addEventListener("click", aplicarPerfil);
+
+// SALVAR
 
 function salvar() {
-
     try {
-
         const dados = obterConfiguracoes();
 
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(dados)
-        );
+        localStorage.setItem("jhonff", JSON.stringify(dados));
 
         mostrarMensagem("Configurações salvas com sucesso!");
-
     } catch (erro) {
-
-        mostrarMensagem(
-            "Erro ao salvar: " + erro.message,
-            false
-        );
-
+        mostrarMensagem("Erro: " + erro.message, false);
     }
-
 }
 
-// RESTAURAR CONFIGURAÇÕES
+// RESTAURAR
 
 function resetar() {
-
-    try {
-
-        aplicar(padrao);
-
-        localStorage.removeItem(STORAGE_KEY);
-
-        mostrarMensagem("Configurações padrão restauradas!");
-
-    } catch (erro) {
-
-        mostrarMensagem(
-            "Erro ao restaurar: " + erro.message,
-            false
-        );
-
-    }
-
+    aplicar(padrao);
+    localStorage.removeItem("jhonff");
+    mostrarMensagem("Configurações padrão restauradas!");
 }
 
-// CARREGAR CONFIGURAÇÕES SALVAS
+// CARREGAR
 
 function carregar() {
-
     try {
+        const salvo = localStorage.getItem("jhonff");
 
-        const dadosSalvos = localStorage.getItem(STORAGE_KEY);
+        if (salvo) {
+            const dados = JSON.parse(salvo);
 
-        if (dadosSalvos) {
+            if (
+                !dados ||
+                !Number.isInteger(Number(dados.geral)) ||
+                !Number.isInteger(Number(dados.red)) ||
+                !Number.isInteger(Number(dados.mira2)) ||
+                !Number.isInteger(Number(dados.tiro)) ||
+                !perfis[dados.estilo]
+            ) {
+                throw new Error("Dados salvos inválidos.");
+            }
 
-            const dados = JSON.parse(dadosSalvos);
+            const valores = {
+                geral: Number(dados.geral),
+                red: Number(dados.red),
+                mira2: Number(dados.mira2),
+                tiro: Number(dados.tiro),
+                estilo: dados.estilo
+            };
 
-            aplicar({
-                ...padrao,
-                ...dados
-            });
-
+            aplicar(valores);
+            obterConfiguracoes();
             mostrarMensagem("Configurações carregadas!");
-
         } else {
-
             aplicar(padrao);
-
             mostrarMensagem("Painel iniciado com sucesso!");
-
         }
-
     } catch (erro) {
-
         aplicar(padrao);
-
-        mostrarMensagem(
-            "Não foi possível carregar as configurações.",
-            false
-        );
-
+        mostrarMensagem("Não foi possível carregar os dados salvos.", false);
     }
-
 }
 
 // ABRIR FREE FIRE
 
 function abrir() {
-
     try {
-
         if (
             typeof window.Android !== "undefined" &&
             typeof window.Android.abrirFreeFire === "function"
         ) {
-
             window.Android.abrirFreeFire();
-
             mostrarMensagem("Solicitação para abrir o Free Fire enviada!");
-
         } else {
-
             mostrarMensagem(
-                "Comunicação com Android indisponível.",
+                "Integração Android indisponível.",
                 false
             );
-
         }
-
     } catch (erro) {
-
-        mostrarMensagem(
-            "Erro ao abrir o Free Fire: " + erro.message,
-            false
-        );
-
+        mostrarMensagem("Erro ao abrir o jogo.", false);
     }
-
 }
 
-// CONECTAR OS BOTÕES ÀS FUNÇÕES
+// TREINAMENTOS
+
+const arena = document.getElementById("arena");
+const target = document.getElementById("target");
+const instructions = document.getElementById("instructions");
+const score = document.getElementById("score");
+const btnParar = document.getElementById("btnParar");
+
+let modo = "";
+let pontos = 0;
+let ativo = false;
+let inicioY = 0;
+let inicioX = 0;
+let temporizador = null;
+let pointerId = null;
+
+function posicionarAlvo(posicao) {
+    const maxX = Math.max(0, arena.clientWidth - target.offsetWidth);
+    const maxY = Math.max(0, arena.clientHeight - target.offsetHeight);
+
+    let x = Math.random() * maxX;
+    let y = Math.random() * maxY;
+
+    if (posicao === "baixo") {
+        y = maxY - 5;
+        x = maxX / 2;
+    }
+
+    if (posicao === "centro") {
+        x = maxX / 2;
+        y = maxY / 2;
+    }
+
+    target.style.left = x + "px";
+    target.style.top = y + "px";
+}
+
+function iniciarTreino(tipo) {
+    encerrarTreino(false);
+
+    modo = tipo;
+    pontos = 0;
+    ativo = true;
+
+    arena.style.display = "block";
+    target.style.display = "flex";
+    btnParar.style.display = "inline-block";
+
+    if (tipo === "boot") {
+        instructions.textContent =
+            "IBoot: toque nos 10 alvos que aparecerem.";
+        posicionarAlvo();
+    }
+
+    if (tipo === "fov") {
+        instructions.textContent =
+            "iFov: arraste cada alvo para cima pelo menos 80 pixels.";
+        posicionarAlvo("baixo");
+    }
+
+    if (tipo === "lock") {
+        instructions.textContent =
+            "iLock: segure o alvo por 1,5 segundo sem deslocá-lo.";
+        posicionarAlvo("centro");
+    }
+
+    atualizarPontuacao();
+}
+
+function atualizarPontuacao() {
+    score.textContent = "Acertos: " + pontos + " / 10";
+}
+
+function finalizarTreino() {
+    ativo = false;
+    target.style.display = "none";
+    btnParar.style.display = "none";
+
+    if (temporizador) {
+        clearTimeout(temporizador);
+        temporizador = null;
+    }
+
+    instructions.textContent =
+        "Treinamento concluído! Você terminou " +
+        modo.toUpperCase() + ".";
+
+    score.textContent = "Resultado: " + pontos + " de 10 acertos.";
+
+    mostrarMensagem(
+        "Treinamento " + modo.toUpperCase() +
+        " finalizado: " + pontos + " acertos."
+    );
+}
+
+function registrarAcerto(posicao) {
+    if (!ativo) return;
+
+    pontos++;
+    atualizarPontuacao();
+
+    if (pontos >= 10) {
+        finalizarTreino();
+    } else {
+        posicionarAlvo(posicao);
+    }
+}
+
+// IBoot: toque nos alvos
+
+target.addEventListener("click", function() {
+    if (!ativo || modo !== "boot") return;
+
+    registrarAcerto();
+});
+
+// iFov: arrastar para cima
+
+target.addEventListener("pointerdown", function(e) {
+    if (!ativo || (modo !== "fov" && modo !== "lock")) return;
+
+    pointerId = e.pointerId;
+    inicioY = e.clientY;
+    inicioX = e.clientX;
+
+    target.setPointerCapture(e.pointerId);
+
+    if (modo === "lock") {
+        temporizador = setTimeout(function() {
+            if (ativo && modo === "lock") {
+                temporizador = null;
+                registrarAcerto("centro");
+            }
+        }, 1500);
+    }
+});
+
+target.addEventListener("pointerup", function(e) {
+    if (!ativo || pointerId !== e.pointerId) return;
+
+    const deslocamentoY = e.clientY - inicioY;
+    const deslocamentoX = e.clientX - inicioX;
+
+    pointerId = null;
+
+    if (modo === "fov") {
+        if (deslocamentoY <= -80) {
+            registrarAcerto("baixo");
+        } else {
+            instructions.textContent =
+                "Tente arrastar o alvo mais para cima.";
+        }
+    }
+
+    if (modo === "lock" && temporizador) {
+        clearTimeout(temporizador);
+        temporizador = null;
+        instructions.textContent =
+            "Tente manter o dedo no alvo por 1,5 segundo.";
+    }
+});
+
+target.addEventListener("pointermove", function(e) {
+    if (!ativo || modo !== "lock" || pointerId !== e.pointerId) return;
+
+    const dx = e.clientX - inicioX;
+    const dy = e.clientY - inicioY;
+
+    if (Math.sqrt(dx * dx + dy * dy) > 18) {
+        if (temporizador) {
+            clearTimeout(temporizador);
+            temporizador = null;
+        }
+
+        instructions.textContent =
+            "Você movimentou demais. Tente novamente.";
+    }
+});
+
+target.addEventListener("pointercancel", function() {
+    if (temporizador) clearTimeout(temporizador);
+    temporizador = null;
+    pointerId = null;
+});
+
+function encerrarTreino(mensagemFinal = true) {
+    ativo = false;
+
+    if (temporizador) {
+        clearTimeout(temporizador);
+        temporizador = null;
+    }
+
+    arena.style.display = "none";
+    target.style.display = "none";
+    btnParar.style.display = "none";
+
+    if (mensagemFinal) {
+        instructions.textContent = "Treinamento encerrado.";
+        score.textContent = "";
+        mostrarMensagem("Treinamento encerrado.");
+    }
+}
+
+// BOTÕES DOS MÓDULOS
+
+document.getElementById("boot")
+    .addEventListener("click", () => iniciarTreino("boot"));
+
+document.getElementById("fov")
+    .addEventListener("click", () => iniciarTreino("fov"));
+
+document.getElementById("lock")
+    .addEventListener("click", () => iniciarTreino("lock"));
+
+btnParar.addEventListener("click", () => encerrarTreino());
+
+// BOTÕES PRINCIPAIS
 
 document.getElementById("btnSalvar")
     .addEventListener("click", salvar);
@@ -354,11 +694,10 @@ document.getElementById("btnResetar")
 document.getElementById("btnAbrir")
     .addEventListener("click", abrir);
 
-// INICIAR PAINEL
+// INICIALIZAÇÃO
 
 carregar();
 
 </script>
-
 </body>
 </html>
